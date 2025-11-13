@@ -1,0 +1,21 @@
+CREATE TABLE events (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  name VARCHAR(255) NOT NULL,
+  pois TEXT NOT NULL
+);
+
+CREATE TABLE userevents (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  user_id VARCHAR(255) NOT NULL,
+  event_id INTEGER REFERENCES events(id),
+  progress INTEGER DEFAULT 0,
+  timestamps TEXT,
+  photos TEXT
+);
+
+CREATE TABLE assets (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  name VARCHAR(255) NOT NULL,
+  url VARCHAR(500) NOT NULL,
+  thumbnail_url VARCHAR(500)
+);
